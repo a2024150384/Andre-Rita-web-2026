@@ -1,9 +1,12 @@
 /* PÁGINA DOS PACKS
    Os 9 cartões repetiam a mesma lista comprida de classes do Tailwind.
-   Aqui ficam definidos uma só vez: cartão, fotografia e botão. */
+   Aqui ficam definidos uma só vez: cartão, fotografia e botão.
+   E também os campos do formulário dos filtros. */
 
-/* Cartão de cada pack: coluna flex para o preço e o botão ficarem no fundo */
+/* Cartão de cada pack: coluna flex para o preço e o botão ficarem no fundo.
+   position: relative serve de referência ao coração (absolute). */
 #lista-packs .card{
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -27,8 +30,26 @@
     background-color: rgb(226, 232, 240);
 }
 
-/* Botão "Pedir informações" */
+/* Pack ainda sem fotografia: fundo cinzento com a mesma altura da imagem */
+#lista-packs .card .sem-foto{
+    height: 250px;
+    background-color: rgb(226, 232, 240);
+}
+
+/* Link à volta da fotografia: um <a> é "inline" por natureza;
+   block faz com que ocupe a largura toda, à medida da imagem */
+#lista-packs .card a.foto{
+    display: block;
+}
+
+#lista-packs .card a.foto:hover img{
+    opacity: .9;
+}
+
+/* Botão "Pedir informações": position e z-index garantem que fica sempre por cima do resto do cartão */
 #lista-packs .btn{
+    position: relative;
+    z-index: 10;
     margin-top: .5rem;
     padding: .5rem 1rem;
     border: solid 1px rgb(3, 105, 161);
@@ -41,4 +62,44 @@
 
 #lista-packs .btn:hover{
     background-color: rgb(240, 249, 255);
+}
+
+/* Campos dos filtros (input e select) */
+#filtros .campo{
+    width: 100%;
+    min-width: 0;
+    padding: .5rem .75rem;
+    border: solid 1px rgb(203, 213, 225);
+    border-radius: .25rem;
+    background-color: rgb(248, 250, 252);
+}
+
+#filtros .campo:focus{
+    outline: solid 2px rgb(2, 132, 199);
+}
+
+/* MODO ESCURO
+   O js/tema.js põe a classe "dark" no <html>; estas regras só se aplicam nesse caso. */
+.dark #lista-packs .card{
+    border-color: rgb(51, 65, 85);
+    background-color: rgb(30, 41, 59);
+}
+
+.dark #lista-packs .card .sem-foto{
+    background-color: rgb(51, 65, 85);
+}
+
+.dark #lista-packs .btn{
+    border-color: rgb(125, 211, 252);
+    color: rgb(186, 230, 253);
+}
+
+.dark #lista-packs .btn:hover{
+    background-color: rgb(12, 74, 110);
+}
+
+.dark #filtros .campo{
+    border-color: rgb(71, 85, 105);
+    background-color: rgb(15, 23, 42);
+    color: rgb(241, 245, 249);
 }
