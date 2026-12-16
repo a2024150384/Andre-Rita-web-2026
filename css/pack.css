@@ -1,0 +1,135 @@
+/* PÁGINA DE UM PACK (pack.php)
+   Fotografia grande, roteiro com uma linha a unir os dias e a lista "O que inclui". */
+
+/* FOTOGRAFIA
+   position: relative serve de referência ao coração dos favoritos (absolute). */
+#foto-pack{
+    position: relative;
+}
+
+/* A fotografia e o fundo cinzento (pack ainda sem fotografia) têm o mesmo tamanho */
+#foto-pack img,
+#foto-pack .sem-foto{
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    border-radius: .75rem;
+    background-color: rgb(226, 232, 240);
+}
+
+/* Tablet */
+@media(min-width: 640px){
+    #foto-pack img,
+    #foto-pack .sem-foto{
+        height: 380px;
+    }
+}
+
+/* Computador */
+@media(min-width: 1024px){
+    #foto-pack img,
+    #foto-pack .sem-foto{
+        height: 460px;
+    }
+}
+
+/* ROTEIRO
+   Cada dia tem uma "bola" à esquerda (::before) e uma linha vertical
+   (a borda esquerda da lista) a unir os dias, como uma linha do tempo. */
+#roteiro{
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-left: .5rem;
+    padding-left: 1.5rem;
+    border-left: solid 2px rgb(186, 230, 253);
+}
+
+#roteiro li{
+    position: relative;
+}
+
+#roteiro li::before{
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 7px);   /* centra a bola de 12 px na linha de 2 px */
+    top: .3rem;
+    width: 12px;
+    height: 12px;
+    border: solid 2px white;
+    border-radius: 50%;
+    background-color: rgb(251, 146, 60);
+}
+
+#roteiro .dia{
+    font-size: .75rem;
+    font-weight: bold;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgb(3, 105, 161);
+}
+
+#roteiro p{
+    color: rgb(51, 65, 85);
+}
+
+/* O QUE INCLUI: um visto (✓) antes de cada item, acrescentado pelo CSS */
+#inclui li::before{
+    content: "\2713";   /* Código Unicode do visto */
+    margin-right: .5rem;
+    font-weight: bold;
+    color: rgb(5, 150, 105);
+}
+
+/* O TEMPO AGORA: caixa azul clara com a temperatura em grande (preenchida pelo js/tempo.js) */
+#tempo{
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding: .75rem 1rem;
+    border-radius: .5rem;
+    background-color: rgb(240, 249, 255);
+}
+
+#tempo-temperatura{
+    font-size: 1.75rem;
+    font-weight: bold;
+    line-height: 1.2;
+    color: rgb(7, 89, 133);
+}
+
+/* MODO ESCURO
+   O js/tema.js põe a classe "dark" no <html>; estas regras só se aplicam nesse caso. */
+.dark #foto-pack .sem-foto{
+    background-color: rgb(51, 65, 85);
+}
+
+.dark #roteiro{
+    border-left-color: rgb(7, 89, 133);
+}
+
+.dark #roteiro li::before{
+    border-color: rgb(15, 23, 42);
+}
+
+.dark #roteiro .dia{
+    color: rgb(125, 211, 252);
+}
+
+.dark #roteiro p{
+    color: rgb(203, 213, 225);
+}
+
+.dark #tempo{
+    background-color: rgb(15, 23, 42);
+}
+
+.dark #tempo-temperatura{
+    color: rgb(125, 211, 252);
+}
+
+.dark #inclui li::before{
+    color: rgb(52, 211, 153);
+}
