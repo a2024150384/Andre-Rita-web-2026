@@ -19,6 +19,8 @@ CREATE TABLE packs (
   nome         TEXT    NOT NULL,          -- "Escapadinha em Roma"
   destino      TEXT    NOT NULL,          -- "Roma"
   pais         TEXT    NOT NULL,          -- "Itália"
+  latitude     REAL    NOT NULL,          -- coordenadas do destino, para o tempo (js/tempo.js): 41.9028
+  longitude    REAL    NOT NULL,          -- 12.4964 (negativa a oeste de Greenwich)
   tipo         TEXT    NOT NULL CHECK (tipo IN ('praia', 'cidade', 'aventura', 'cultura')),
   dias         INTEGER NOT NULL CHECK (dias > 0),
   preco        INTEGER NOT NULL CHECK (preco > 0),   -- por pessoa, em euros
