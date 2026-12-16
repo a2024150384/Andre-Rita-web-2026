@@ -108,8 +108,11 @@
 }
 
 /* BOTÃO "PEDIR INFORMAÇÕES" NOS PACKS EM DESTAQUE
-   Igual ao botão da página dos packs. */
+   Igual ao botão da página dos packs.
+   position e z-index: garantem que o botão fica sempre por cima do resto do cartão. */
 #packs-destaque .btn{
+    position: relative;
+    z-index: 10;
     margin-top: .5rem;
     padding: .5rem 1rem;
     border: solid 1px rgb(3, 105, 161);
@@ -122,4 +125,15 @@
 
 #packs-destaque .btn:hover{
     background-color: rgb(240, 249, 255);
+}
+
+/* MODO ESCURO
+   O js/tema.js põe a classe "dark" no <html>; estas regras só se aplicam nesse caso. */
+.dark #packs-destaque .btn{
+    border-color: rgb(125, 211, 252);
+    color: rgb(186, 230, 253);
+}
+
+.dark #packs-destaque .btn:hover{
+    background-color: rgb(12, 74, 110);
 }
