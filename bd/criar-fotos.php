@@ -13,8 +13,8 @@
 
 require __DIR__ . '/../inc/fotos.php';
 
-// As fotografias originais são grandes (a de Praga tem 8158 × 4589 píxeis).
-// Aberta pelo GD, cada píxel ocupa uns 4 bytes: 37 milhões de píxeis são ~150 MB de memória,
+// As fotografias atuais já foram reduzidas (1600 píxeis no lado maior), mas uma fotografia nova pode ser enorme.
+// Aberta pelo GD, cada píxel ocupa uns 4 bytes: uma de 8158 × 4589 (37 milhões) são ~150 MB de memória,
 // mais do que os 128 MB que o PHP deixa usar por omissão. Só este script sobe o limite.
 ini_set('memory_limit', '512M');
 
