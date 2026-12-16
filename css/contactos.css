@@ -17,10 +17,68 @@
     outline: solid 2px rgb(2, 132, 199);
 }
 
+/* Campo com erro: o js/contactos.js põe aria-invalid="true" e escreve a mensagem por baixo */
+#formulario .campo[aria-invalid="true"]{
+    border-color: rgb(185, 28, 28);
+}
+
+#formulario .mensagem-erro{
+    font-size: .8rem;
+    color: rgb(185, 28, 28);
+}
+
 /* Cartões com o email, o telefone e a loja */
 #agencia .card{
     padding: 1rem;
     border: solid 1px rgb(226, 232, 240);
     border-radius: .5rem;
     background-color: white;
+}
+
+/* Resumo do pedido (pack escolhido e preço total estimado).
+   Em cima tem uma risca laranja, a cor dos botões, para se destacar dos cartões da agência. */
+#resumo{
+    padding: 1.25rem;
+    border: solid 1px rgb(226, 232, 240);
+    border-top: solid 4px rgb(251, 146, 60);
+    border-radius: .5rem;
+    background-color: white;
+}
+
+/* O Tailwind dá display: flex a esta caixa; sem isto, o atributo hidden não a escondia */
+#resumo-pack[hidden]{
+    display: none;
+}
+
+/* A partir do tablet, o total estimado fica maior */
+@media(min-width: 640px){
+    #resumo-total{
+        font-size: 1.5rem;
+    }
+}
+
+/* MODO ESCURO
+   O js/tema.js põe a classe "dark" no <html>; estas regras só se aplicam nesse caso. */
+.dark #formulario .campo{
+    border-color: rgb(71, 85, 105);
+    background-color: rgb(15, 23, 42);
+    color: rgb(241, 245, 249);
+}
+
+.dark #formulario .campo[aria-invalid="true"]{
+    border-color: rgb(248, 113, 113);
+}
+
+.dark #formulario .mensagem-erro{
+    color: rgb(248, 113, 113);
+}
+
+.dark #agencia .card,
+.dark #resumo{
+    border-color: rgb(51, 65, 85);
+    background-color: rgb(30, 41, 59);
+}
+
+.dark #resumo{
+    border-top-color: rgb(251, 146, 60);
 }
