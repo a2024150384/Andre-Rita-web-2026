@@ -1,6 +1,6 @@
 // Menu responsivo
 // Em ecrãs pequenos, o botão "Menu" mostra e esconde a navegação.
-// A partir do ponto "md" do Tailwind (768 px), a classe md:block mantém o menu sempre visível.
+// A partir do ponto "lg" do Tailwind (1024 px), a classe lg:block mantém o menu sempre visível.
 
 const botao = document.querySelector("#menu-botao");
 const menu = document.querySelector("#menu-principal");
@@ -9,7 +9,7 @@ const icone = document.querySelector("#menu-icone");
 function abrirMenu() {
   menu.classList.remove("hidden");
   botao.setAttribute("aria-expanded", "true");
-  icone.textContent = "✕";
+  icone.textContent = "✖";
 }
 
 function fecharMenu() {
@@ -37,7 +37,7 @@ document.addEventListener("keydown", (evento) => {
 });
 
 // Se a janela passar para ecrã largo com o menu aberto, repõe o estado inicial
-window.matchMedia("(min-width: 768px)").addEventListener("change", (evento) => {
+window.matchMedia("(min-width: 1024px)").addEventListener("change", (evento) => {
   if (evento.matches) {
     fecharMenu();
   }
