@@ -1,0 +1,149 @@
+/* PÁGINA SOBRE NÓS (sobre.php)
+   Números da agência, linha do tempo da história, cartões e fotografias da equipa (iniciais). */
+
+/* NÚMEROS: o número em grande e a explicação por baixo */
+#numeros li{
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding: 1rem;
+    border: solid 1px rgb(226, 232, 240);
+    border-radius: .5rem;
+    background-color: white;
+}
+
+#numeros strong{
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: rgb(7, 89, 133);
+}
+
+#numeros span{
+    font-size: .8rem;
+    color: rgb(71, 85, 105);
+}
+
+/* LINHA DO TEMPO
+   No telemóvel é vertical: uma linha à esquerda a unir os anos.
+   A partir do tablet passa a horizontal: os 4 anos lado a lado, com a linha em cima. */
+#linha-tempo{
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-left: .5rem;
+    padding-left: 1.5rem;
+    border-left: solid 2px rgb(186, 230, 253);
+}
+
+#linha-tempo li{
+    position: relative;
+}
+
+/* A "bola" de cada ano, em cima da linha */
+#linha-tempo li::before{
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 7px);   /* centra a bola de 12 px na linha de 2 px */
+    top: .35rem;
+    width: 12px;
+    height: 12px;
+    border: solid 2px white;
+    border-radius: 50%;
+    background-color: rgb(251, 146, 60);
+}
+
+#linha-tempo time{
+    font-weight: bold;
+    color: rgb(3, 105, 161);
+}
+
+#linha-tempo p{
+    font-size: .9rem;
+    color: rgb(71, 85, 105);
+}
+
+@media(min-width: 768px){
+    #linha-tempo{
+        flex-direction: row;
+        gap: 1.5rem;
+        margin-left: 0;
+        padding-left: 0;
+        padding-top: 1.5rem;
+        border-left: none;
+        border-top: solid 2px rgb(186, 230, 253);
+    }
+
+    #linha-tempo li{
+        flex: 1;   /* os 4 anos com a mesma largura */
+    }
+
+    #linha-tempo li::before{
+        left: 0;
+        top: calc(-1.5rem - 7px);
+    }
+}
+
+/* CARTÕES (como trabalhamos e equipa) */
+.cartao{
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1.25rem;
+    border: solid 1px rgb(226, 232, 240);
+    border-radius: .5rem;
+    background-color: white;
+}
+
+/* Membro da equipa: as iniciais à esquerda, o nome e a função à direita */
+.membro{
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar{
+    flex-shrink: 0;   /* o círculo nunca encolhe */
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.avatar-azul{
+    background-color: rgb(224, 242, 254);
+    color: rgb(7, 89, 133);
+}
+
+.avatar-laranja{
+    background-color: rgb(255, 237, 213);
+    color: rgb(154, 52, 18);
+}
+
+/* MODO ESCURO
+   O js/tema.js põe a classe "dark" no <html>; estas regras só se aplicam nesse caso. */
+.dark #numeros li,
+.dark .cartao{
+    border-color: rgb(51, 65, 85);
+    background-color: rgb(30, 41, 59);
+}
+
+.dark #numeros strong,
+.dark #linha-tempo time{
+    color: rgb(125, 211, 252);
+}
+
+.dark #numeros span,
+.dark #linha-tempo p{
+    color: rgb(203, 213, 225);
+}
+
+.dark #linha-tempo{
+    border-color: rgb(7, 89, 133);
+}
+
+.dark #linha-tempo li::before{
+    border-color: rgb(15, 23, 42);
+}
