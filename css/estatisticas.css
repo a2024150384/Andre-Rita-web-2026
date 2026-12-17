@@ -1,0 +1,148 @@
+/* PÁGINA DAS ESTATÍSTICAS (estatisticas.php)
+   Cartões com os totais, conclusões e barras horizontais. Os <li> são criados pelo js/estatisticas.js. */
+
+/* O Tailwind dá display: flex ao #conteudo; sem isto, o atributo hidden não o escondia */
+#conteudo[hidden]{
+    display: none;
+}
+
+/* TOTAIS: o número em grande e a explicação por baixo */
+#totais li{
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding: 1rem;
+    border: solid 1px rgb(226, 232, 240);
+    border-radius: .5rem;
+    background-color: white;
+}
+
+#totais strong{
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: rgb(7, 89, 133);
+}
+
+#totais span{
+    font-size: .8rem;
+    color: rgb(71, 85, 105);
+}
+
+/* CAIXA de cada gráfico */
+.caixa{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.25rem;
+    border: solid 1px rgb(226, 232, 240);
+    border-radius: .5rem;
+    background-color: white;
+}
+
+/* BARRAS
+   Cada linha tem o nome à esquerda, o valor à direita e a barra por baixo, a toda a largura. */
+.barras{
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    font-size: .875rem;
+}
+
+.barras li{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem .75rem;
+}
+
+.barras .valor{
+    margin-left: auto;   /* sempre encostado à direita */
+    color: rgb(71, 85, 105);
+}
+
+/* O fundo cinzento é a barra inteira (100%) */
+.barra-fundo{
+    width: 100%;
+    height: .75rem;
+    border-radius: 999px;
+    background-color: rgb(241, 245, 249);
+    overflow: hidden;
+}
+
+/* A parte azul: a largura, em %, é posta pelo JavaScript */
+.barra{
+    height: 100%;
+    border-radius: 999px;
+    background-color: rgb(3, 105, 161);
+}
+
+/* Segunda barra de cada tipo: os packs (a oferta), a laranja.
+   O texto ao lado diz sempre o que é: não se depende só da cor. */
+.barra-packs{
+    background-color: rgb(251, 146, 60);
+}
+
+/* CONCLUSÕES: risca laranja à esquerda, para se destacarem dos gráficos */
+#conclusoes{
+    border-left: solid 4px rgb(251, 146, 60);
+}
+
+#lista-conclusoes{
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+/* PACKS SEM PEDIDOS: etiquetas lado a lado, que passam para a linha seguinte */
+#sem-pedidos{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    font-size: .875rem;
+}
+
+#sem-pedidos li{
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    background-color: rgb(241, 245, 249);
+}
+
+/* MODO ESCURO
+   O js/tema.js põe a classe "dark" no <html>; estas regras só se aplicam nesse caso. */
+.dark #totais li,
+.dark .caixa{
+    border-color: rgb(51, 65, 85);
+    background-color: rgb(30, 41, 59);
+}
+
+.dark #totais strong{
+    color: rgb(125, 211, 252);
+}
+
+.dark #totais span,
+.dark .barras .valor{
+    color: rgb(203, 213, 225);
+}
+
+.dark .barra-fundo{
+    background-color: rgb(51, 65, 85);
+}
+
+.dark .barra{
+    background-color: rgb(56, 189, 248);
+}
+
+.dark .barra-packs{
+    background-color: rgb(251, 146, 60);
+}
+
+.dark #conclusoes{
+    border-left-color: rgb(251, 146, 60);
+}
+
+.dark #sem-pedidos li{
+    background-color: rgb(51, 65, 85);
+}
