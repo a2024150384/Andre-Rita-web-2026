@@ -1,0 +1,183 @@
+/* ÁREA DE ADMINISTRAÇÃO (admin/entrar.php, admin/index.php, admin/pedido.php)
+   O resto (espaços, tamanhos de letra, grelhas) está em classes do Tailwind no HTML.
+   Cores: as mesmas do site (azul sky e cinzentos slate do Tailwind). */
+
+/* BARRA DE CIMA (admin/inc/menu.php e entrar.php): escura, para não se confundir com o site */
+#menu-admin{
+    background-color: rgb(12, 74, 110);   /* sky-900 */
+    color: white;
+}
+
+#menu-admin .opcao{
+    display: block;
+    padding: .375rem .75rem;
+    border-radius: .375rem;
+    color: rgb(224, 242, 254);            /* sky-100 */
+}
+
+#menu-admin .opcao:hover,
+#menu-admin .opcao.ativa{
+    background-color: rgb(7, 89, 133);    /* sky-800 */
+    color: white;
+}
+
+#menu-admin .opcao.ativa{
+    font-weight: 600;
+}
+
+/* CAIXAS E MENSAGENS */
+.caixa{
+    padding: 1.5rem;
+    border: solid 1px rgb(226, 232, 240);
+    border-radius: .5rem;
+    background-color: white;
+}
+
+.erro,
+.aviso{
+    padding: .5rem .75rem;
+    border-radius: .375rem;
+    font-size: .875rem;
+}
+
+.erro{
+    border: solid 1px rgb(254, 202, 202);
+    background-color: rgb(254, 242, 242);
+    color: rgb(153, 27, 27);
+}
+
+.aviso{
+    border: solid 1px rgb(186, 230, 253);
+    background-color: rgb(240, 249, 255);
+    color: rgb(7, 89, 133);
+}
+
+/* FORMULÁRIOS (entrar e filtros dos pedidos) */
+.campo{
+    padding: .5rem .75rem;
+    border: solid 1px rgb(203, 213, 225);
+    border-radius: .375rem;
+}
+
+.botao{
+    padding: .5rem 1rem;
+    border-radius: .375rem;
+    background-color: rgb(3, 105, 161);   /* sky-700 */
+    color: white;
+    font-weight: 500;
+}
+
+.botao:hover{
+    background-color: rgb(7, 89, 133);    /* sky-800 */
+}
+
+/* Botão secundário (Limpar filtros) */
+.botao-claro{
+    background-color: rgb(226, 232, 240);
+    color: rgb(51, 65, 85);
+}
+
+.botao-claro:hover{
+    background-color: rgb(203, 213, 225);
+}
+
+/* Foco visível no teclado, em tudo o que se pode usar */
+.campo:focus-visible,
+.botao:focus-visible,
+.opcao:focus-visible,
+.ligacao:focus-visible,
+.tabela-scroll:focus-visible{
+    outline: 2px solid rgb(2, 132, 199); /* sky-600 */
+    outline-offset: 2px;
+}
+
+.ligacao{
+    color: rgb(3, 105, 161);
+    font-weight: 500;
+}
+
+.ligacao:hover{
+    text-decoration: underline;
+}
+
+/* CONTADOR DE PEDIDOS (topo da lista) */
+.contador{
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    background-color: rgb(224, 242, 254);
+    color: rgb(7, 89, 133);
+    font-size: .875rem;
+}
+
+/* TABELA DE PEDIDOS
+   A caixa à volta tem overflow-x: no telemóvel, a tabela mantém a largura mínima
+   e faz-se scroll para o lado, em vez de espremer as colunas. */
+.tabela-scroll{
+    overflow-x: auto;
+    border: solid 1px rgb(226, 232, 240);
+    border-radius: .5rem;
+    background-color: white;
+}
+
+.tabela{
+    width: 100%;
+    min-width: 48rem;
+    border-collapse: collapse;
+    font-size: .875rem;
+}
+
+.tabela th,
+.tabela td{
+    padding: .625rem .75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabela thead th{
+    background-color: rgb(248, 250, 252);
+    border-bottom: solid 1px rgb(226, 232, 240);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: rgb(71, 85, 105);
+}
+
+.tabela tbody tr + tr td{
+    border-top: solid 1px rgb(241, 245, 249);
+}
+
+.tabela tbody tr:hover{
+    background-color: rgb(240, 249, 255);
+}
+
+.tabela .numero{
+    text-align: right;
+}
+
+/* DETALHE DE UM PEDIDO (admin/pedido.php)
+   No telemóvel: o nome do campo por cima do valor. A partir do tablet: lado a lado. */
+#detalhe-pedido > div{
+    display: grid;
+    gap: .125rem;
+    padding: .75rem 0;
+}
+
+#detalhe-pedido > div + div{
+    border-top: solid 1px rgb(241, 245, 249);
+}
+
+#detalhe-pedido dt{
+    font-size: .875rem;
+    color: rgb(100, 116, 139);
+}
+
+#detalhe-pedido dd{
+    overflow-wrap: anywhere; /* emails compridos não saem da caixa */
+}
+
+@media (min-width: 640px){
+    #detalhe-pedido > div{
+        grid-template-columns: 10rem 1fr;
+        gap: 1rem;
+    }
+}
