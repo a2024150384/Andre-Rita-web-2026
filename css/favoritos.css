@@ -1,0 +1,37 @@
+/* PÁGINA OS MEUS FAVORITOS (favoritos.php)
+   O cartão de cada pack é o mesmo da página Packs e o seu aspeto está em css/packs.css.
+   Aqui fica só o que é desta página: a caixa que aparece quando ainda não há favoritos. */
+
+/* Caixa "Ainda não tens packs guardados": centrada, com borda tracejada */
+#sem-favoritos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem;
+    padding: 2.5rem 1.5rem;
+    border: dashed 2px rgb(203, 213, 225);
+    border-radius: .75rem;
+    background-color: white;
+    text-align: center;
+}
+
+/* O atributo hidden tem de ganhar ao display: flex de cima (e ao display: grid da classe "grid"
+   do Tailwind, na lista): sem estas regras, a caixa e a lista apareciam sempre */
+#sem-favoritos[hidden],
+#lista-packs[hidden]{
+    display: none;
+}
+
+/* A partir do tablet, mais espaço à volta da mensagem */
+@media(min-width: 640px){
+    #sem-favoritos{
+        padding: 4rem 2rem;
+    }
+}
+
+/* MODO ESCURO
+   O js/tema.js põe a classe "dark" no <html>; estas regras só se aplicam nesse caso. */
+.dark #sem-favoritos{
+    border-color: rgb(71, 85, 105);
+    background-color: rgb(30, 41, 59);
+}
