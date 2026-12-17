@@ -1,0 +1,199 @@
+/* PÁGINA A MINHA MALA (mala.php)
+   Botões do tipo de viagem, barra de progresso, grupos de itens e itens próprios. */
+
+/* TIPO DE VIAGEM: o rádio fica escondido e o label parece um botão */
+#tipo-mala .tipo{
+    padding: .4rem 1rem;
+    border: solid 1px rgb(203, 213, 225);
+    border-radius: 999px;
+    background-color: white;
+    font-size: .9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Esconde a bolinha, mas não para o teclado nem para o leitor de ecrã (não usa display: none) */
+#tipo-mala .tipo input{
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+#tipo-mala .tipo:has(input:checked){
+    border-color: rgb(3, 105, 161);
+    background-color: rgb(3, 105, 161);
+    color: white;
+}
+
+#tipo-mala .tipo:has(input:focus-visible){
+    outline: solid 2px rgb(2, 132, 199);
+    outline-offset: 2px;
+}
+
+/* BARRA DE PROGRESSO
+   O <progress> tem um aspeto diferente em cada browser: aqui fica igual em todos.
+   ::-webkit-progress-… é para Chrome, Edge e Safari; ::-moz-progress-bar é para o Firefox. */
+#barra-progresso{
+    appearance: none;
+    width: 100%;
+    height: .75rem;
+    border: none;
+    border-radius: 999px;
+    overflow: hidden;
+    background-color: rgb(226, 232, 240);
+}
+
+#barra-progresso::-webkit-progress-bar{
+    background-color: rgb(226, 232, 240);
+}
+
+#barra-progresso::-webkit-progress-value{
+    background-color: rgb(251, 146, 60);
+    transition: width .3s;
+}
+
+#barra-progresso::-moz-progress-bar{
+    background-color: rgb(251, 146, 60);
+}
+
+/* GRUPOS DE ITENS */
+.grupo{
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1rem;
+    border: solid 1px rgb(226, 232, 240);
+    border-radius: .5rem;
+    background-color: white;
+}
+
+.grupo h2{
+    font-weight: bold;
+    color: rgb(8, 47, 73);
+}
+
+/* O grupo do tipo de viagem tem uma risca laranja à esquerda, para se distinguir */
+.grupo-tipo{
+    border-left: solid 4px rgb(251, 146, 60);
+}
+
+.grupo ul{
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.grupo li{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.grupo label{
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    padding: .2rem 0;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.grupo input[type="checkbox"]{
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-top: .2rem;
+    accent-color: rgb(3, 105, 161);
+}
+
+/* Item marcado: riscado e mais claro */
+.grupo label:has(input:checked) span{
+    text-decoration: line-through;
+    color: rgb(148, 163, 184);
+}
+
+/* Botão ✕ para retirar um item próprio */
+.grupo .retirar{
+    padding: 0 .4rem;
+    border-radius: .25rem;
+    color: rgb(148, 163, 184);
+}
+
+.grupo .retirar:hover{
+    background-color: rgb(254, 226, 226);
+    color: rgb(185, 28, 28);
+}
+
+/* Campo para acrescentar um item */
+.grupo .campo{
+    flex: 1;
+    min-width: 0;
+    padding: .4rem .6rem;
+    border: solid 1px rgb(203, 213, 225);
+    border-radius: .25rem;
+    background-color: rgb(248, 250, 252);
+    font-size: .9rem;
+}
+
+.grupo .campo:focus{
+    outline: solid 2px rgb(2, 132, 199);
+}
+
+/* No computador, a barra de progresso acompanha a página (fica presa em cima) */
+@media(min-width: 1024px){
+    #progresso-mala{
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        padding: .75rem 0;
+        background-color: rgb(248, 250, 252);
+    }
+}
+
+/* MODO ESCURO
+   O js/tema.js põe a classe "dark" no <html>; estas regras só se aplicam nesse caso. */
+.dark #tipo-mala .tipo{
+    border-color: rgb(71, 85, 105);
+    background-color: rgb(30, 41, 59);
+}
+
+.dark #tipo-mala .tipo:has(input:checked){
+    border-color: rgb(14, 165, 233);
+    background-color: rgb(3, 105, 161);
+}
+
+.dark .grupo{
+    border-color: rgb(51, 65, 85);
+    background-color: rgb(30, 41, 59);
+}
+
+.dark .grupo-tipo{
+    border-left-color: rgb(251, 146, 60);
+}
+
+.dark .grupo h2{
+    color: rgb(224, 242, 254);
+}
+
+.dark .grupo label:has(input:checked) span{
+    color: rgb(100, 116, 139);
+}
+
+.dark .grupo .campo{
+    border-color: rgb(71, 85, 105);
+    background-color: rgb(15, 23, 42);
+    color: rgb(241, 245, 249);
+}
+
+.dark #barra-progresso,
+.dark #barra-progresso::-webkit-progress-bar{
+    background-color: rgb(51, 65, 85);
+}
+
+@media(min-width: 1024px){
+    .dark #progresso-mala{
+        background-color: rgb(15, 23, 42);
+    }
+}
